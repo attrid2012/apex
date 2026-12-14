@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Apex: Student Manager</title>
+<meta name="claude:search" content="A working tool for a tutoring business for Classes 8, 9 and 10. Add students, then generate WhatsApp class reminders, fee reminders ordered by due date, and monthly parent progress reports with one tap. Data saves in the browser. Dark purple design.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#12062b;--bg2:#1c0a40;--panel:rgba(255,255,255,.06);--line:rgba(190,150,255,.22);--text:#f4eeff;--muted:#b9a8dd;--accent:#8b3dff;--pink:#e879f9;--soft:#f3d9ff;--ok:#6ee7a8;--warn:#fcd34d;--bad:#fb7185;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--text);line-height:1.5;background:radial-gradient(1000px 500px at 90% -10%,#4a1f80,transparent 60%),linear-gradient(180deg,var(--bg2),var(--bg) 40%,#0c031c);background-attachment:fixed;min-height:100vh}
+.wrap{max-width:1000px;margin:0 auto;padding:28px 16px 64px}
+.brand{display:flex;align-items:center;gap:12px;margin-bottom:20px}
+.brand svg{width:44px;height:44px;flex:none}
+.brand b{font-size:1.4rem;font-weight:800;letter-spacing:-.03em}
+.brand i{font-style:normal;background:linear-gradient(90deg,var(--accent),var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent}
+.brand small{display:block;color:var(--muted);font-size:.85rem;font-weight:400;letter-spacing:0}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:18px}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:12px 14px}
+.stat b{display:block;font-size:1.5rem;font-weight:800}
+.stat small{color:var(--muted)}
+nav{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+nav button{font:inherit;color:var(--muted);background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:8px 16px;cursor:pointer}
+nav button[aria-pressed=true]{color:#fff;border-color:transparent;background:linear-gradient(135deg,var(--accent),var(--pink))}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:14px}
+h2{font-size:1.15rem;margin:0 0 4px;letter-spacing:-.01em}
+p.hint{color:var(--muted);margin:0 0 12px;font-size:.93rem}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;align-items:end}
+label{display:block;font-size:.8rem;color:var(--muted);margin-bottom:4px}
+input,select{width:100%;font:inherit;color:var(--text);background:rgba(10,2,28,.6);border:1px solid var(--line);border-radius:10px;padding:9px 10px}
+input:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid var(--pink);outline-offset:2px}
+.btn{display:inline-block;font:inherit;font-weight:600;text-decoration:none;text-align:center;color:#fff;background:linear-gradient(135deg,var(--accent),var(--pink));border:0;border-radius:10px;padding:9px 14px;cursor:pointer}
+.btn.ghost{background:transparent;border:1px solid var(--line);color:var(--soft)}
+.btn.done{background:rgba(110,231,168,.18);color:var(--ok);border:1px solid var(--ok)}
+.item{display:flex;gap:12px;justify-content:space-between;align-items:center;flex-wrap:wrap;padding:12px 0;border-top:1px solid var(--line)}
+.item:first-of-type{border-top:0}
+.who{min-width:180px;flex:1}
+.who b{display:block}
+.who span{color:var(--muted);font-size:.88rem}
+.act{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.tag{font-size:.78rem;font-weight:600;border-radius:999px;padding:3px 10px;border:1px solid currentColor}
+.t-bad{color:var(--bad)}.t-warn{color:var(--warn)}.t-ok{color:var(--ok)}.t-mut{color:var(--muted)}
+.mini{width:84px}
+.empty{color:var(--muted);text-align:center;padding:22px 8px}
+@media (max-width:640px){.stats{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="brand">
+    <svg viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8b3dff"/><stop offset="1" stop-color="#e879f9"/></linearGradient></defs><rect width="48" height="48" rx="14" fill="url(#lg)"/><path d="M14 22 24 12 34 22" fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 30 24 20 34 30" fill="none" stroke="#fff" stroke-opacity=".72" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 38 24 28 34 38" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <b>Ap<i>ex</i><small>Student manager for Classes 8, 9 and 10</small></b>
+  </div>
+  <div class="stats" id="stats"></div>
+  <nav id="tabs" aria-label="Sections"></nav>
+  <div id="main"></div>
+</main>
+<script>
+const K='automax.v1';
+let S={students:[],cfg:{pay:''}};
+try{const r=localStorage.getItem(K);if(r)S=Object.assign(S,JSON.parse(r))}catch(e){}
+function save(){try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}}
+const $=s=>document.querySelector(s);
+function h(t,p,...c){const e=document.createElement(t);for(const k in p||{}){if(k==='on'){for(const v in p.on)e.addEventListener(v,p.on[v])}else if(k==='class')e.className=p[k];else if(k in e)e[k]=p[k];else e.setAttribute(k,p[k])}c.flat().forEach(x=>{if(x!=null)e.append(x)});return e}
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const today=()=>{const d=new Date();d.setHours(0,0,0,0);return d};
+const days=due=>Math.round((new Date(due+'T00:00:00')-today())/864e5);
+const addMonth=due=>{const d=new Date(due+'T00:00:00');d.setMonth(d.getMonth()+1);return iso(d)};
+const ph=p=>{const d=String(p).replace(/\D/g,'');return d.length===10?'91'+d:d};
+const wa=(s,m)=>'https://wa.me/'+ph(s.phone)+'?text='+encodeURIComponent(m);
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const inr=n=>'₹'+Number(n||0).toLocaleString('en-IN');
+function status(s){const d=days(s.due);if(d<0)return{k:'bad',t:'Overdue by '+(-d)+(d===-1?' day':' days'),w:'overdue by '+(-d)+(d===-1?' day':' days'),d};if(d===0)return{k:'warn',t:'Due today',w:'due today',d};if(d<=7)return{k:'warn',t:'Due in '+d+(d===1?' day':' days'),w:'due in '+d+(d===1?' day':' days'),d};return{k:'ok',t:'Due '+new Date(s.due+'T00:00:00').toLocaleDateString('en-IN',{day:'numeric',month:'short'}),w:'due on '+s.due,d}}
+
+function sendBtn(s,getMsg){
+  const a=h('a',{class:'btn',target:'_blank',rel:'noopener noreferrer'},'Send on WhatsApp');
+  a.href=wa(s,getMsg());
+  a.addEventListener('click',()=>{a.className='btn done';a.textContent='Opened ✓'});
+  const c=h('button',{class:'btn ghost',type:'button',on:{click:()=>{try{navigator.clipboard.writeText(getMsg()).then(()=>{c.textContent='Copied ✓'},()=>{})}catch(e){}}}},'Copy');
+  return{a,c,upd:()=>{a.href=wa(s,getMsg())}};
+}
+function field(lbl,el){return h('div',null,h('label',null,lbl),el)}
+function empty(){return h('p',{class:'empty'},'No students yet. Add one in the Students tab.')}
+
+function vStudents(m){
+  const f={name:h('input',{placeholder:'Student name'}),cls:h('select',null,['8','9','10'].map(c=>h('option',{value:c},'Class '+c))),parent:h('input',{placeholder:'Parent name'}),phone:h('input',{placeholder:'10-digit mobile',inputMode:'tel'}),fee:h('input',{type:'number',min:0,placeholder:'1500'}),due:h('input',{type:'date',value:iso(today())})};
+  const err=h('p',{class:'hint',role:'alert'});
+  const add=()=>{
+    if(!f.name.value.trim()||String(f.phone.value).replace(/\D/g,'').length<10){err.textContent='Enter the student’s name and a valid 10-digit phone number.';return}
+    S.students.push({id:uid(),name:f.name.value.trim(),cls:f.cls.value,parent:f.parent.value.trim()||'Parent',phone:f.phone.value,fee:+f.fee.value||0,due:f.due.value||iso(today()),att:'',score:''});
+    save();render();
+  };
+  const sample=()=>{const t=today(),o=n=>{const d=new Date(t);d.setDate(d.getDate()+n);return iso(d)};
+    S.students.push({id:uid(),name:'Aarav Sharma',cls:'8',parent:'Mr Sharma',phone:'9876500001',fee:1500,due:o(-3),att:92,score:78},{id:uid(),name:'Diya Verma',cls:'9',parent:'Mrs Verma',phone:'9876500002',fee:1800,due:o(4),att:85,score:64},{id:uid(),name:'Kabir Singh',cls:'10',parent:'Mr Singh',phone:'9876500003',fee:2200,due:o(20),att:70,score:48});save();render()};
+  m.append(h('div',{class:'card'},h('h2',null,'Add a student'),h('p',{class:'hint'},'Everything else in Apex is built from this list.'),
+    h('div',{class:'row'},field('Name',f.name),field('Class',f.cls),field('Parent',f.parent),field('Phone',f.phone),field('Monthly fee (₹)',f.fee),field('Next fee due',f.due),h('button',{class:'btn',type:'button',on:{click:add}},'Add student')),err));
+  const list=h('div',{class:'card'},h('h2',null,'Students ('+S.students.length+')'));
+  if(!S.students.length){list.append(empty(),h('div',{style:'text-align:center'},h('button',{class:'btn ghost',type:'button',on:{click:sample}},'Load 3 sample students')))}
+  S.students.forEach(s=>list.append(h('div',{class:'item'},h('div',{class:'who'},h('b',null,s.name),h('span',null,'Class '+s.cls+' · '+s.parent+' · '+s.phone+' · '+inr(s.fee))),h('button',{class:'btn ghost',type:'button',on:{click:()=>{if(s._c){S.students=S.students.filter(x=>x.id!==s.id);save();render()}else{s._c=1;render()}}}},s._c?'Tap again to delete':'Delete'))));
+  m.append(list);
+}
+
+function vRem(m){
+  const now=new Date();now.setMinutes(now.getMinutes()+60-now.getMinutes()%60,0,0);
+  const local=new Date(now.getTime()-now.getTimezoneOffset()*6e4).toISOString().slice(0,16);
+  const f={cls:h('select',null,['8','9','10'].map(c=>h('option',{value:c},'Class '+c))),sub:h('input',{value:'Maths'}),at:h('input',{type:'datetime-local',value:local}),link:h('input',{placeholder:'https://meet.google.com/…'})};
+  const out=h('div');
+  const gen=()=>{
+    out.textContent='';
+    const L=S.students.filter(s=>s.cls===f.cls.value);
+    if(!L.length){out.append(h('p',{class:'empty'},'No students in Class '+f.cls.value+' yet.'));return}
+    const when=new Date(f.at.value).toLocaleString('en-IN',{weekday:'short',day:'numeric',month:'short',hour:'numeric',minute:'2-digit'});
+    L.forEach(s=>{const msg=()=>'Hello '+s.parent+', '+s.name+'’s '+(f.sub.value||'class')+' class is on '+when+'. Join here: '+(f.link.value||'[class link]')+'. Please be on time. – Apex';
+      const b=sendBtn(s,msg);out.append(h('div',{class:'item'},h('div',{class:'who'},h('b',null,s.name),h('span',null,'to '+s.parent)),h('div',{class:'act'},b.a,b.c)))});
+  };
+  [f.cls,f.sub,f.at,f.link].forEach(x=>x.addEventListener('input',gen));
+  m.append(h('div',{class:'card'},h('h2',null,'Class reminder'),h('p',{class:'hint'},'Fill in the class once. A ready message appears for every student in that class.'),h('div',{class:'row'},field('Class',f.cls),field('Subject',f.sub),field('Date and time',f.at),field('Class link',f.link))),h('div',{class:'card'},out));
+  gen();
+}
+
+function vFees(m){
+  const pay=h('input',{value:S.cfg.pay||'',placeholder:'https://rzp.io/…'});
+  pay.addEventListener('input',()=>{S.cfg.pay=pay.value;save()});
+  m.append(h('div',{class:'card'},h('h2',null,'Payment link'),h('p',{class:'hint'},'Added to every fee reminder. Paste your Razorpay or UPI link.'),pay));
+  const card=h('div',{class:'card'},h('h2',null,'Fee reminders'),h('p',{class:'hint'},'Sorted with the most overdue first. “Mark paid” moves the due date forward one month.'));
+  if(!S.students.length)card.append(empty());
+  [...S.students].sort((a,b)=>days(a.due)-days(b.due)).forEach(s=>{const st=status(s);
+    const msg=()=>'Hello '+s.parent+', a gentle reminder that '+s.name+'’s Apex fee of '+inr(s.fee)+' is '+st.w+'.'+(S.cfg.pay?' You can pay here: '+S.cfg.pay:'')+' Thank you! – Apex';
+    const b=sendBtn(s,msg);pay.addEventListener('input',b.upd);
+    card.append(h('div',{class:'item'},h('div',{class:'who'},h('b',null,s.name+' · '+inr(s.fee)),h('span',null,'Class '+s.cls+' · '+s.parent)),h('div',{class:'act'},h('span',{class:'tag t-'+st.k},st.t),b.a,b.c,h('button',{class:'btn ghost',type:'button',on:{click:()=>{s.due=addMonth(s.due);save();render()}}},'Mark paid'))));
+  });
+  m.append(card);
+}
+
+function vRep(m){
+  const mon=new Date().toLocaleDateString('en-IN',{month:'long'});
+  const card=h('div',{class:'card'},h('h2',null,'Monthly parent report'),h('p',{class:'hint'},'Enter attendance and average score. The message updates as you type.'));
+  if(!S.students.length)card.append(empty());
+  S.students.forEach(s=>{
+    const msg=()=>{const sc=+s.score,r=sc>=75?'Great work, keep it up!':sc>=50?'Good progress. A little more practice will help.':'We will give extra support in the coming weeks.';
+      return 'Hello '+s.parent+', here is '+s.name+'’s progress for '+mon+': attendance '+(s.att===''?'–':s.att+'%')+', average score '+(s.score===''?'–':s.score+'%')+'. '+(s.score===''?'':r)+' – Apex'};
+    const b=sendBtn(s,msg);
+    const inp=(k,l)=>{const i=h('input',{class:'mini',type:'number',min:0,max:100,value:s[k],placeholder:l,'aria-label':l+' for '+s.name});i.addEventListener('input',()=>{s[k]=i.value;save();b.upd()});return i};
+    card.append(h('div',{class:'item'},h('div',{class:'who'},h('b',null,s.name),h('span',null,'Class '+s.cls)),h('div',{class:'act'},inp('att','Attend %'),inp('score','Score %'),b.a,b.c)));
+  });
+  m.append(card);
+}
+
+const T=[['Students',vStudents],['Class reminders',vRem],['Fees',vFees],['Parent reports',vRep]];
+let tab=0;
+function render(){
+  const L=S.students,od=L.filter(s=>days(s.due)<0),soon=L.filter(s=>{const d=days(s.due);return d>=0&&d<=7});
+  const stats=$('#stats');stats.textContent='';
+  [[L.length,'students'],[od.length,'overdue'],[soon.length,'due this week'],[inr([...od,...soon].reduce((a,s)=>a+s.fee,0)),'to collect']].forEach(x=>stats.append(h('div',{class:'stat'},h('b',null,String(x[0])),h('small',null,x[1]))));
+  const nav=$('#tabs');nav.textContent='';
+  T.forEach((t,i)=>nav.append(h('button',{type:'button','aria-pressed':String(i===tab),on:{click:()=>{tab=i;render()}}},t[0])));
+  const m=$('#main');m.textContent='';T[tab][1](m);
+}
+render();
+</script>
+</body>
+</html>
