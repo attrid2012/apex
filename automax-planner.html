@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Apex: Build Your Automation Plan</title>
+<meta name="claude:search" content="A planner that helps anyone automate repetitive work. Tick the tasks you do again and again, enter the hours they take, and get a ranked automation plan with tools, setup effort, hours saved per month and money saved. Works for freelancers, shops and small businesses. Dark purple design.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#12062b;--bg2:#1c0a40;--panel:rgba(255,255,255,.06);--line:rgba(190,150,255,.22);--text:#f4eeff;--muted:#b9a8dd;--accent:#8b3dff;--pink:#e879f9;--soft:#f3d9ff;--ok:#6ee7a8;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--text);line-height:1.55;background:radial-gradient(1000px 500px at 90% -10%,#4a1f80,transparent 60%),linear-gradient(180deg,var(--bg2),var(--bg) 40%,#0c031c);background-attachment:fixed;min-height:100vh}
+.wrap{max-width:980px;margin:0 auto;padding:28px 16px 72px}
+.brand{display:flex;align-items:center;gap:12px}
+.brand svg{width:44px;height:44px;flex:none}
+.brand b{font-size:1.4rem;font-weight:800;letter-spacing:-.03em}
+.brand .auth{margin-left:auto;display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+.hi{color:var(--muted);font-size:.92rem}
+.abtn{font:inherit;font-weight:600;font-size:.92rem;border-radius:10px;padding:8px 14px;cursor:pointer;color:var(--soft);background:transparent;border:1px solid var(--line)}
+.abtn.p{color:#fff;border:0;background:linear-gradient(135deg,var(--accent),var(--pink))}
+.abtn:focus-visible,.x:focus-visible,.lnk:focus-visible{outline:2px solid var(--pink);outline-offset:2px}
+.ov{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(8,2,22,.75);backdrop-filter:blur(4px)}
+.ov[hidden]{display:none}
+.mbox{position:relative;width:100%;max-width:400px;background:#1c0a40;border:1px solid var(--line);border-radius:20px;padding:24px}
+.x{position:absolute;top:10px;right:12px;font:inherit;font-size:1.6rem;line-height:1;color:var(--muted);background:none;border:0;cursor:pointer}
+.fld{margin-bottom:12px}
+.fld label{display:block;font-size:.82rem;color:var(--muted);margin-bottom:4px}
+.fld input{width:100%;font:inherit;color:var(--text);background:rgba(10,2,28,.6);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.fld input:focus-visible{outline:2px solid var(--pink);outline-offset:2px}
+.err{color:#fb7185;font-size:.9rem;margin:0 0 10px;min-height:1.2em}
+.sw{color:var(--muted);font-size:.92rem;margin:14px 0 0;text-align:center}
+.lnk{font:inherit;color:var(--pink);background:none;border:0;cursor:pointer;padding:0;text-decoration:underline}
+.mnote{color:var(--muted);font-size:.8rem;text-align:center;margin:10px 0 0}
+.brand i{font-style:normal;background:linear-gradient(90deg,var(--accent),var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent}
+h1{font-size:clamp(2.2rem,6.5vw,4rem);line-height:1.02;letter-spacing:-.04em;font-weight:800;margin:26px 0 14px}
+h1 span{background:linear-gradient(90deg,var(--accent),var(--pink),var(--soft));-webkit-background-clip:text;background-clip:text;color:transparent}
+h2{font-size:1.4rem;letter-spacing:-.02em;margin:44px 0 6px;font-weight:800}
+.lead{color:var(--muted);max-width:60ch;font-size:1.08rem;margin:0}
+.sub{color:var(--muted);margin:0 0 16px;max-width:62ch}
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:10px;counter-reset:s}
+.steps li{counter-increment:s;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px}
+.steps li::before{content:counter(s);display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--pink));font-weight:800;font-size:.8rem;margin-bottom:6px}
+.steps b{display:block}.steps span{color:var(--muted);font-size:.9rem}
+.layout{display:grid;grid-template-columns:1.25fr 1fr;gap:16px;align-items:start}
+.tasks{display:grid;gap:10px}
+.task{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:12px 14px;display:flex;gap:12px;align-items:center}
+.task.on{border-color:var(--pink);background:rgba(139,61,255,.16)}
+.task input[type=checkbox]{width:20px;height:20px;accent-color:var(--accent);flex:none}
+.task label{flex:1;cursor:pointer}
+.task label b{display:block}
+.task label span{color:var(--muted);font-size:.86rem}
+.hrs{display:flex;align-items:center;gap:6px;color:var(--muted);font-size:.82rem}
+.hrs input,.rate input{width:64px;font:inherit;color:var(--text);background:rgba(10,2,28,.6);border:1px solid var(--line);border-radius:8px;padding:6px 8px}
+.rate{display:flex;align-items:center;gap:10px;margin-bottom:12px;color:var(--muted)}
+.rate input{width:90px}
+.result{position:sticky;top:calc(env(safe-area-inset-top,0px) + 12px);background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px}
+.big{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+.big div{background:rgba(10,2,28,.5);border-radius:14px;padding:12px}
+.big b{display:block;font-size:1.5rem;font-weight:800;background:linear-gradient(90deg,var(--accent),var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent}
+.big small{color:var(--muted)}
+.plan{list-style:none;margin:0 0 14px;padding:0}
+.plan li{padding:10px 0;border-top:1px solid var(--line)}
+.plan li:first-child{border-top:0}
+.plan b{display:block}
+.plan span{color:var(--muted);font-size:.88rem;display:block}
+.tag{display:inline-block;font-size:.74rem;font-weight:600;border:1px solid var(--ok);color:var(--ok);border-radius:999px;padding:1px 9px;margin-left:6px}
+.btn{font:inherit;font-weight:600;color:#fff;background:linear-gradient(135deg,var(--accent),var(--pink));border:0;border-radius:10px;padding:10px 16px;cursor:pointer;width:100%}
+.btn:focus-visible,input:focus-visible{outline:2px solid var(--pink);outline-offset:2px}
+.empty{color:var(--muted)}
+.tools{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}
+.tool{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px}
+.tool b{display:block}.tool span{color:var(--muted);font-size:.9rem}
+@media (max-width:780px){.layout{grid-template-columns:1fr}.result{position:static}.steps{grid-template-columns:1fr 1fr}}
+@media (max-width:420px){.steps{grid-template-columns:1fr}.task{flex-wrap:wrap}}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="brand">
+    <svg viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8b3dff"/><stop offset="1" stop-color="#e879f9"/></linearGradient></defs><rect width="48" height="48" rx="14" fill="url(#lg)"/><path d="M14 22 24 12 34 22" fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 30 24 20 34 30" fill="none" stroke="#fff" stroke-opacity=".72" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 38 24 28 34 38" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <b>Ap<i>ex</i></b>
+    <div class="auth" id="auth"></div>
+  </div>
+  <h1>Stop repeating yourself.<br><span>Automate it.</span></h1>
+  <p class="lead">Tick the tasks you do again and again. Apex builds your personal automation plan: what to automate first, which free tool to use, and how many hours and rupees you get back.</p>
+
+  <h2>How automation works</h2>
+  <p class="sub">The same four steps work for any task, in any business.</p>
+  <ol class="steps">
+    <li><b>List</b><span>Write down what you repeat every week.</span></li>
+    <li><b>Pick one</b><span>Start with the task that costs the most time.</span></li>
+    <li><b>Build it</b><span>Use a ready tool. No coding needed.</span></li>
+    <li><b>Check, then add</b><span>Watch it for a week, then automate the next task.</span></li>
+  </ol>
+
+  <h2>Build your plan</h2>
+  <p class="sub">Tick what applies to you and set the hours you spend on each task per week.</p>
+  <div class="rate"><label for="rate">What is an hour of your time worth? ₹</label><input id="rate" type="number" min="0" value="300"></div>
+  <div class="layout">
+    <div class="tasks" id="tasks"></div>
+    <aside class="result" aria-live="polite" id="res"></aside>
+  </div>
+
+  <h2>Free tools to start with</h2>
+  <p class="sub">Most plans use two or three of these.</p>
+  <div class="tools">
+    <div class="tool"><b>Make or Zapier</b><span>Connects apps so one event starts the next.</span></div>
+    <div class="tool"><b>Google Forms and Sheets</b><span>Collect information and keep it in one place.</span></div>
+    <div class="tool"><b>WhatsApp Business</b><span>Quick replies, labels and greeting messages.</span></div>
+    <div class="tool"><b>Razorpay</b><span>Payment links, invoices and automatic reminders.</span></div>
+    <div class="tool"><b>Google Calendar</b><span>Booking pages and event reminders.</span></div>
+    <div class="tool"><b>Meta Business Suite</b><span>Schedule Instagram and Facebook posts.</span></div>
+  </div>
+</main>
+<div class="ov" id="ov" hidden><div class="mbox" id="mbox" role="dialog" aria-modal="true" aria-label="Account"></div></div>
+<script>
+const TASKS=[
+ {id:'reply',n:'Answering the same customer questions',d:'Messages and emails with the same answers',a:'Saved replies and an automatic greeting, with an FAQ message for common questions',t:'WhatsApp Business, Gmail templates',eff:'1 hour',cut:.7},
+ {id:'book',n:'Booking appointments and sending reminders',d:'Back-and-forth about time slots',a:'A booking link that fills your calendar and sends reminders on its own',t:'Google Calendar, WhatsApp',eff:'2 hours',cut:.8},
+ {id:'bill',n:'Sending invoices and payment reminders',d:'Chasing money by hand',a:'Payment links with automatic reminders before and after the due date',t:'Razorpay, Google Sheets',eff:'2 hours',cut:.8},
+ {id:'lead',n:'Handling new enquiries',d:'Copying details from messages into a list',a:'One form that saves every enquiry to a sheet and sends an instant reply',t:'Google Forms, Sheets, Make',eff:'2 hours',cut:.75},
+ {id:'follow',n:'Following up with customers',d:'Remembering who to message and when',a:'A follow-up schedule that sends a message 2 days and 7 days after contact',t:'Make, WhatsApp provider',eff:'3 hours',cut:.7},
+ {id:'social',n:'Posting on social media',d:'Posting every day by hand',a:'Plan a month of posts in one sitting and schedule them',t:'Meta Business Suite, Canva',eff:'2 hours',cut:.6},
+ {id:'data',n:'Typing data into spreadsheets',d:'Copying numbers from one place to another',a:'Send form answers and email details into your sheet automatically',t:'Make or Zapier, Sheets',eff:'3 hours',cut:.85},
+ {id:'report',n:'Making weekly reports',d:'Collecting numbers every week',a:'A sheet that updates itself and emails you the summary every Monday',t:'Sheets, Looker Studio',eff:'3 hours',cut:.8},
+ {id:'mail',n:'Sorting and answering email',d:'An inbox that never empties',a:'Filters that label and file email, plus templates for common replies',t:'Gmail filters and templates',eff:'1 hour',cut:.5},
+ {id:'team',n:'Reminding people about tasks',d:'Checking who has done what',a:'Tasks that assign themselves and remind people when they are due',t:'Trello or Notion',eff:'2 hours',cut:.6}
+];
+const $=s=>document.querySelector(s);
+function h(t,p,...c){const e=document.createElement(t);for(const k in p||{}){if(k==='on'){for(const v in p.on)e.addEventListener(v,p.on[v])}else if(k==='class')e.className=p[k];else if(k in e)e[k]=p[k];else e.setAttribute(k,p[k])}c.flat().forEach(x=>{if(x!=null)e.append(x)});return e}
+const st={};TASKS.forEach(t=>st[t.id]={on:false,hrs:2});
+const inr=n=>'₹'+Math.round(n).toLocaleString('en-IN');
+function calc(){
+  const rate=+$('#rate').value||0;
+  const L=TASKS.filter(t=>st[t.id].on).map(t=>({t,save:st[t.id].hrs*t.cut})).sort((a,b)=>b.save-a.save);
+  const wk=L.reduce((a,x)=>a+x.save,0);
+  return{L,wk,mo:wk*4.3,rate};
+}
+function render(){
+  onPlan();
+  const r=$('#res'),c=calc();r.textContent='';
+  if(!c.L.length){r.append(h('h2',{style:'margin-top:0'},'Your plan'),h('p',{class:'empty'},'Tick one or more tasks on the left. Your plan appears here.'));return}
+  r.append(h('h2',{style:'margin-top:0'},'Your plan'),
+    h('div',{class:'big'},h('div',null,h('b',null,c.mo.toFixed(0)+' hrs'),h('small',null,'saved each month')),h('div',null,h('b',null,inr(c.mo*c.rate)),h('small',null,'worth of your time'))));
+  const ol=h('ol',{class:'plan'});
+  c.L.forEach((x,i)=>ol.append(h('li',null,h('b',null,x.t.n,i===0?h('span',{class:'tag',style:'display:inline-block;color:var(--ok)'},'Start here'):null),h('span',null,x.t.a),h('span',null,'Tools: '+x.t.t+' · Setup: about '+x.t.eff+' · Saves ~'+x.save.toFixed(1)+' hrs a week'))));
+  r.append(ol);
+  const txt='My Apex plan (saves about '+c.mo.toFixed(0)+' hours a month)\n'+c.L.map((x,i)=>(i+1)+'. '+x.t.n+': '+x.t.a+' ['+x.t.t+']').join('\n');
+  const b=h('button',{class:'btn',type:'button',on:{click:()=>{try{navigator.clipboard.writeText(txt).then(()=>{b.textContent='Copied ✓'},()=>{b.textContent='Copy not allowed here'})}catch(e){b.textContent='Copy not allowed here'}}}},'Copy my plan');
+  r.append(b);
+}
+const box=$('#tasks');
+TASKS.forEach(t=>{
+  const cb=h('input',{type:'checkbox',id:'c-'+t.id});
+  const hr=h('input',{type:'number',min:0,max:60,step:.5,value:2,'aria-label':'Hours per week on '+t.n});
+  const row=h('div',{class:'task'},cb,h('label',{htmlFor:'c-'+t.id},h('b',null,t.n),h('span',null,t.d)),h('div',{class:'hrs'},hr,'hrs/week'));
+  cb.addEventListener('change',()=>{st[t.id].on=cb.checked;row.classList.toggle('on',cb.checked);render()});
+  hr.addEventListener('input',()=>{st[t.id].hrs=Math.max(0,+hr.value||0);render()});
+  box.append(row);
+});
+$('#rate').addEventListener('input',render);
+
+const UK='automax.users',SK='automax.session';
+const ld=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}};
+const sv=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}};
+let me=null,lastFocus=null;
+const b64=u=>btoa(String.fromCharCode(...u));
+const unb64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+async function hashPw(pw,salt){const k=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveBits']);return b64(new Uint8Array(await crypto.subtle.deriveBits({name:'PBKDF2',salt,iterations:100000,hash:'SHA-256'},k,256)))}
+function syncUI(){TASKS.forEach(t=>{const cb=$('#c-'+t.id);cb.checked=st[t.id].on;const row=cb.closest('.task');row.classList.toggle('on',st[t.id].on);row.querySelector('.hrs input').value=st[t.id].hrs})}
+function applyPlan(p){if(!p)return;TASKS.forEach(t=>{const s=p[t.id];if(s){st[t.id].on=!!s.on;st[t.id].hrs=+s.hrs||0}});syncUI()}
+function onPlan(){if(!me)return;const U=ld(UK)||{};if(U[me]){U[me].plan=st;sv(UK,U)}}
+const mk=(t,c,fn)=>h('button',{class:'abtn '+c,type:'button',on:{click:fn}},t);
+function drawAuth(){const a=$('#auth');a.textContent='';const u=me&&(ld(UK)||{})[me];
+  if(u)a.append(h('span',{class:'hi'},'Hi, '+u.name),mk('Log out','',()=>{me=null;try{localStorage.removeItem(SK)}catch(e){}drawAuth()}));
+  else a.append(mk('Log in','',()=>openAuth('login')),mk('Create account','p',()=>openAuth('signup')))}
+function closeAuth(){$('#ov').hidden=true;try{lastFocus&&lastFocus.focus()}catch(e){}}
+function openAuth(mode){
+  if($('#ov').hidden)lastFocus=document.activeElement;
+  const box=$('#mbox');box.textContent='';
+  const name=h('input',{id:'a-name',autocomplete:'name'}),em=h('input',{id:'a-em',type:'email',autocomplete:'email'}),pw=h('input',{id:'a-pw',type:'password',autocomplete:mode==='login'?'current-password':'new-password'});
+  const f=(l,el)=>h('div',{class:'fld'},h('label',{htmlFor:el.id},l),el);
+  const err=h('p',{class:'err',role:'alert'});
+  const go=h('button',{class:'btn',type:'button'},mode==='login'?'Log in':'Create account');
+  const submit=async()=>{
+    const e=em.value.trim().toLowerCase();err.textContent='';
+    if(mode==='signup'&&!name.value.trim()){err.textContent='Enter your name.';return}
+    if(!/^\S+@\S+\.\S+$/.test(e)){err.textContent='Enter a valid email address.';return}
+    if(pw.value.length<6){err.textContent='Use a password with at least 6 characters.';return}
+    const U=ld(UK)||{};
+    try{
+      if(mode==='signup'){
+        if(U[e]){err.textContent='An account with this email already exists. Log in instead.';return}
+        const salt=crypto.getRandomValues(new Uint8Array(16));
+        U[e]={name:name.value.trim(),salt:b64(salt),hash:await hashPw(pw.value,salt),plan:st};
+        if(!sv(UK,U)){err.textContent='Could not save the account in this browser.';return}
+      }else{
+        const u=U[e];
+        if(!u||await hashPw(pw.value,unb64(u.salt))!==u.hash){err.textContent='Email or password is incorrect.';return}
+        applyPlan(u.plan);
+      }
+      me=e;try{localStorage.setItem(SK,e)}catch(x){}
+      closeAuth();drawAuth();render();
+    }catch(x){err.textContent='Something went wrong. Please try again.'}
+  };
+  go.addEventListener('click',submit);
+  [name,em,pw].forEach(i=>i.addEventListener('keydown',ev=>{if(ev.key==='Enter')submit()}));
+  box.append(h('button',{class:'x',type:'button','aria-label':'Close',on:{click:closeAuth}},'×'),
+    h('h2',{style:'margin-top:0'},mode==='login'?'Welcome back':'Create your account'),
+    mode==='signup'?f('Your name',name):null,f('Email',em),f('Password'+(mode==='signup'?' (6 or more characters)':''),pw),err,go,
+    h('p',{class:'sw'},mode==='login'?'New to Apex? ':'Already have an account? ',h('button',{class:'lnk',type:'button',on:{click:()=>openAuth(mode==='login'?'signup':'login')}},mode==='login'?'Create account':'Log in')),
+    h('p',{class:'mnote'},'Accounts are saved on this device only. Your plan is saved to your account.'));
+  $('#ov').hidden=false;(mode==='signup'?name:em).focus();
+}
+$('#ov').addEventListener('click',e=>{if(e.target===$('#ov'))closeAuth()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#ov').hidden)closeAuth()});
+(function(){let s=null;try{s=localStorage.getItem(SK)}catch(e){}const U=ld(UK)||{};if(s&&U[s]){me=s;applyPlan(U[s].plan)}})();
+drawAuth();
+render();
+</script>
+</body>
+</html>
